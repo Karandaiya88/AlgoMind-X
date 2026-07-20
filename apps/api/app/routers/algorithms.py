@@ -11,6 +11,7 @@ from fastapi import APIRouter, HTTPException
 
 from app.schemas.algorithms import ExecuteRequest, ExecuteResponse
 from services.algorithm.sorting import merge_sort, quick_sort
+from services.algorithm.stack import stack_ops
 
 router = APIRouter()
 
@@ -19,16 +20,24 @@ router = APIRouter()
 ALGORITHM_REGISTRY = {
     "quick-sort": quick_sort,
     "merge-sort": merge_sort,
+    "stack": stack_ops,
 }
 
 MAX_ARRAY_SIZE = 1_000_000  # per docs/Security.md Section 5.2
+
+ALGORITHM_CATEGORIES = {
+    "quick-sort": "sorting",
+    "merge-sort": "sorting",
+    "stack": "data-structure",
+}
 
 
 @router.get("")
 def list_algorithms():
     return {
         "algorithms": [
-            {"id": key, "category": "sorting"} for key in ALGORITHM_REGISTRY
+            {"id": key, "category": ALGORITHM_CATEGORIES.get(key, "uncategorized")}
+            for key in ALGORITHM_REGISTRY
         ]
     }
 

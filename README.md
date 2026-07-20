@@ -71,13 +71,19 @@ cd apps/api && pytest ../../tests/unit --cov=../../services
 pnpm test
 ```
 
-## ✅ Current Status — Phase 6 in progress
+## ✅ Current Status — Phase 6 & 7 in progress (parallel)
 
 - [x] Phase 5 — Monorepo bootstrap, Docker, CI
-- [x] Phase 6 (partial) — Quick Sort + Merge Sort implemented with step-tracing, unit + property tests passing
-- [ ] Remaining Phase 6 — Stack, Prim, Kruskal, Knapsack, Dijkstra, BFS/DFS, Floyd-Warshall, N-Queens
-- [ ] Phase 7 — Visualizer frontend component
+- [x] Phase 6 (partial) — Quick Sort, Merge Sort, Stack, BFS, DFS implemented with step-tracing, **28 unit/property tests passing**
+- [ ] Remaining Phase 6 — Prim, Kruskal, Knapsack, Dijkstra, Floyd-Warshall, N-Queens
+- [x] Phase 7 (partial) — `AlgorithmVisualizer` (array-based) + `GraphVisualizer` (node/edge SVG) built; wired to `/labs/quick-sort` and `/labs/graph-traversal`
+- [ ] Remaining Phase 7 — Wire Merge Sort + Stack lab pages, graph-builder UI (currently a fixed example graph), Matrix visualizer variant (for Floyd-Warshall)
 - [ ] Phase 8 — Benchmark Engine
+
+### Try it
+Run `docker compose -f docker/docker-compose.yml up --build`, then visit:
+- `http://localhost:3000/labs/quick-sort`
+- `http://localhost:3000/labs/graph-traversal`
 
 See [`docs/Phases.md`](./docs/Phases.md) for the full roadmap.
 

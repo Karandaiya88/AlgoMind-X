@@ -11,25 +11,25 @@
 AlgoMind X follows a **modular monorepo architecture** with a clear separation between the frontend app, backend API, and specialized engines (Algorithm, Benchmark, AI, Report). This keeps each concern independently testable, scalable, and replaceable without breaking the rest of the system.
 
 ```
-┌─────────────────────────────────────────────────────────┐
+┌──────────────────────────────────────────────────────────┐
 │                        Client (Web)                      │
 │              Next.js 14 · TypeScript · Tailwind          │
-└───────────────────────────┬───────────────────────────────┘
+└───────────────────────────┬──────────────────────────────┘
                              │ REST (JSON) / SSE for live runs
-┌───────────────────────────▼───────────────────────────────┐
+┌───────────────────────────▼─────────────────────────────────┐
 │                     FastAPI Gateway (apps/api)              │
 │         Auth · Request validation · Routing · Rate limit    │
-└──────┬───────────┬───────────┬────────────┬────────────────┘
+└──────┬────────────┬───────────┬────────────┬────────────────┘
        │            │           │            │
 ┌──────▼─────┐ ┌────▼─────┐ ┌──▼───────┐ ┌───▼────────┐
 │ Algorithm  │ │Benchmark │ │AI Engine │ │  Report    │
 │  Engine    │ │ Engine   │ │(services)│ │  Engine    │
 │(services)  │ │(services)│ │          │ │(services)  │
-└──────┬─────┘ └────┬─────┘ └──┬───────┘ └───┬────────┘
+└──────┬─────┘ └────┬─────┘ └───┬──────┘ └───┬────────┘
        │            │           │            │
-       └────────────┴─────┬─────┴────────────┘
+       └────────────┴──────┬────┴────────────┘
                            │
-                  ┌────────▼─────────┐
+                  ┌────────▼──────────┐
                   │   PostgreSQL      │
                   │ (Users, Runs,     │
                   │  Benchmarks, etc) │

@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.routers import algorithms
+from app.routers import algorithms, graph
 
 app = FastAPI(
     title="AlgoMind X API",
@@ -19,6 +19,7 @@ app.add_middleware(
 )
 
 app.include_router(algorithms.router, prefix="/api/v1/algorithms", tags=["algorithms"])
+app.include_router(graph.router, prefix="/api/v1/graph", tags=["graph"])
 
 
 @app.get("/health")
