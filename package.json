@@ -1,0 +1,14 @@
+{
+  "name": "algomind-x",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AlgoMind X - AI-powered Algorithm Intelligence Platform",
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "dev:api": "cd apps/api && uvicorn app.main:app --reload",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

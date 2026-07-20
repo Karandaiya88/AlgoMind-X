@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Env files - NEVER commit these
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+*.egg-info/
+
+# ML artifacts (large files)
+ml/models/*.pkl
+ml/models/*.joblib
+ml/datasets/*.csv
+!ml/models/.gitkeep
+!ml/datasets/.gitkeep
+
+# Testing
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Alembic
+apps/api/alembic/versions/*.pyc
