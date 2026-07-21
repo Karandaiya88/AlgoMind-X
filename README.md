@@ -74,16 +74,20 @@ pnpm test
 ## ✅ Current Status — Phase 6 & 7 in progress (parallel)
 
 - [x] Phase 5 — Monorepo bootstrap, Docker, CI
-- [x] Phase 6 (partial) — Quick Sort, Merge Sort, Stack, BFS, DFS implemented with step-tracing, **28 unit/property tests passing**
-- [ ] Remaining Phase 6 — Prim, Kruskal, Knapsack, Dijkstra, Floyd-Warshall, N-Queens
-- [x] Phase 7 (partial) — `AlgorithmVisualizer` (array-based) + `GraphVisualizer` (node/edge SVG) built; wired to `/labs/quick-sort` and `/labs/graph-traversal`
-- [ ] Remaining Phase 7 — Wire Merge Sort + Stack lab pages, graph-builder UI (currently a fixed example graph), Matrix visualizer variant (for Floyd-Warshall)
+- [x] Phase 6 (partial) — Quick Sort, Merge Sort, Stack, BFS, DFS, Dijkstra, Prim, Kruskal, Knapsack, **Floyd-Warshall** implemented with step-tracing, **61 unit/property tests passing**
+- [ ] Remaining Phase 6 — N-Queens (1 algorithm left, **90% done**)
+- [x] Phase 7 (partial) — `AlgorithmVisualizer`, `GraphVisualizer`, `WeightedGraphVisualizer`, `MSTVisualizer`, `KnapsackVisualizer`, **`FloydWarshallVisualizer`** (matrix) built; wired to `/labs/quick-sort`, `/labs/graph-traversal`, `/labs/dijkstra`, `/labs/mst`, `/labs/knapsack`, `/labs/floyd-warshall`
+- [ ] Remaining Phase 7 — Wire Merge Sort + Stack lab pages, graph-builder UI (currently fixed example graphs), Board visualizer (N-Queens)
 - [ ] Phase 8 — Benchmark Engine
 
 ### Try it
 Run `docker compose -f docker/docker-compose.yml up --build`, then visit:
 - `http://localhost:3000/labs/quick-sort`
 - `http://localhost:3000/labs/graph-traversal`
+- `http://localhost:3000/labs/dijkstra`
+- `http://localhost:3000/labs/mst`
+- `http://localhost:3000/labs/knapsack`
+- `http://localhost:3000/labs/floyd-warshall`
 
 See [`docs/Phases.md`](./docs/Phases.md) for the full roadmap.
 
