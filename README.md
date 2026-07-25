@@ -71,23 +71,20 @@ cd apps/api && pytest ../../tests/unit --cov=../../services
 pnpm test
 ```
 
-## ✅ Current Status — Phase 6 & 7 in progress (parallel)
+## ✅ Current Status — Phase 6, 7, 8 & 9 COMPLETE (v1 scope)
 
 - [x] Phase 5 — Monorepo bootstrap, Docker, CI
-- [x] Phase 6 (partial) — Quick Sort, Merge Sort, Stack, BFS, DFS, Dijkstra, Prim, Kruskal, Knapsack, **Floyd-Warshall** implemented with step-tracing, **61 unit/property tests passing**
-- [ ] Remaining Phase 6 — N-Queens (1 algorithm left, **90% done**)
-- [x] Phase 7 (partial) — `AlgorithmVisualizer`, `GraphVisualizer`, `WeightedGraphVisualizer`, `MSTVisualizer`, `KnapsackVisualizer`, **`FloydWarshallVisualizer`** (matrix) built; wired to `/labs/quick-sort`, `/labs/graph-traversal`, `/labs/dijkstra`, `/labs/mst`, `/labs/knapsack`, `/labs/floyd-warshall`
-- [ ] Remaining Phase 7 — Wire Merge Sort + Stack lab pages, graph-builder UI (currently fixed example graphs), Board visualizer (N-Queens)
-- [ ] Phase 8 — Benchmark Engine
+- [x] **Phase 6 — COMPLETE.** All 10 v1 algorithms implemented with step-tracing. **85 unit/property tests passing.**
+- [x] **Phase 7 — COMPLETE (for fixed-input demos).** All 9 lab pages live, linked from the home page.
+- [x] **Phase 8 — COMPLETE (v1 scope: sorting only).** Benchmark Engine compares Quick Sort vs Merge Sort with real time/memory/comparison metrics.
+- [x] **Phase 9 — COMPLETE (v1 scope: PDF export only, no persistence).** "Download Report (PDF)" button on the Benchmark lab generates a real PDF (verified end-to-end: 200 response, valid `%PDF` header) with a results table + rule-based summary. **No shareable links or a `reports` table yet** — that needs Auth + a database, which is Phase 10. The summary is explicitly labeled as rule-based, not an AI Engine recommendation (the AI Engine itself hasn't been built — it's separate, not-yet-started scope).
+- [ ] Phase 10 — Auth/Dashboard/Analytics ⬅ **next up**
+- [ ] Phase 11 — Polish & Launch
 
 ### Try it
-Run `docker compose -f docker/docker-compose.yml up --build`, then visit:
-- `http://localhost:3000/labs/quick-sort`
-- `http://localhost:3000/labs/graph-traversal`
-- `http://localhost:3000/labs/dijkstra`
-- `http://localhost:3000/labs/mst`
-- `http://localhost:3000/labs/knapsack`
-- `http://localhost:3000/labs/floyd-warshall`
+Run `docker compose -f docker/docker-compose.yml up --build`, then visit
+`http://localhost:3000` — go to the Benchmark Engine lab, run a comparison,
+and click "Download Report (PDF)".
 
 See [`docs/Phases.md`](./docs/Phases.md) for the full roadmap.
 
