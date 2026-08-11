@@ -1,23 +1,29 @@
 import type { Metadata } from "next";
-import { Poppins, Inter, JetBrains_Mono } from "next/font/google";
+import { Spectral, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { AuthProvider } from "@/lib/auth-context";
 import "./globals.css";
 
-const poppins = Poppins({
+// Type system: Spectral carries the "textbook" personality (headings only,
+// used with restraint) — IBM Plex Sans/Mono are a real designed pair
+// (IBM's own engineering-lineage typeface family), used for body UI and
+// all data/trace/complexity notation respectively. See docs/Design.md.
+const spectral = Spectral({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-poppins",
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-spectral",
 });
 
-const inter = Inter({
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-sans",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-mono",
 });
 
 export const metadata: Metadata = {
@@ -34,9 +40,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${poppins.variable} ${inter.variable} ${jetbrainsMono.variable} bg-bg-primary text-text-primary font-body antialiased`}
+        className={`${spectral.variable} ${plexSans.variable} ${plexMono.variable} bg-ink text-chalk font-body antialiased`}
       >
-        {children}
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );

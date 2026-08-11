@@ -1,3 +1,5 @@
+import { getStoredToken } from "@/lib/auth-context";
+
 export interface FloydWarshallTraceStep {
   step: number;
   k: number;
@@ -13,14 +15,19 @@ export interface FloydWarshallExecuteResponse {
   distance_matrix: (number | null)[][];
   has_negative_cycle: boolean;
   execution_time_ms: number;
+  saved?: boolean;
 }
 
 export async function executeFloydWarshall(
   adjacency: Record<string, [number, number][]>
 ): Promise<FloydWarshallExecuteResponse> {
+  const authHeaders: Record<string, string> = { "Content-Type": "application/json" };
+  const token = getStoredToken();
+  if (token) authHeaders["Authorization"] = `Bearer ${token}`;
+
   const res = await fetch(`/api/backend/floyd-warshall/execute`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: authHeaders,
     body: JSON.stringify({ input: { adjacency } }),
   });
 

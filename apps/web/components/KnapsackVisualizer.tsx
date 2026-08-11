@@ -13,10 +13,10 @@ interface KnapsackVisualizerProps {
   selectedItems: number[];
 }
 
-const COLOR_INCLUDE = "#22C55E"; // --success
-const COLOR_EXCLUDE = "#3B82F6"; // --info
-const COLOR_SKIP = "#5A6472"; // --text-disabled
-const COLOR_CURRENT_RING = "#6366F1"; // --accent-primary
+const COLOR_INCLUDE = "#7FA287"; // --moss
+const COLOR_EXCLUDE = "#5C8AA6"; // --wire
+const COLOR_SKIP = "#6B6459"; // --text-disabled
+const COLOR_CURRENT_RING = "#E8A33D"; // --signal
 
 export default function KnapsackVisualizer({
   trace,
@@ -64,13 +64,13 @@ export default function KnapsackVisualizer({
   }
 
   return (
-    <div className="w-full rounded-lg border border-border bg-bg-primary p-6 overflow-x-auto">
+    <div className="w-full rounded-lg border border-rule bg-ink p-6 overflow-x-auto">
       <table className="border-collapse mx-auto">
         <thead>
           <tr>
-            <th className="text-xs text-text-secondary font-mono p-1">item \ cap</th>
+            <th className="text-xs text-fog font-mono p-1">item \ cap</th>
             {Array.from({ length: capacity + 1 }, (_, c) => (
-              <th key={c} className="text-xs text-text-secondary font-mono p-1 w-8">
+              <th key={c} className="text-xs text-fog font-mono p-1 w-8">
                 {c}
               </th>
             ))}
@@ -79,7 +79,7 @@ export default function KnapsackVisualizer({
         <tbody>
           {weights.map((w, itemIdx) => (
             <tr key={itemIdx}>
-              <td className="text-xs text-text-secondary font-mono p-1 whitespace-nowrap">
+              <td className="text-xs text-fog font-mono p-1 whitespace-nowrap">
                 item {itemIdx} (w={w}, v={values[itemIdx]})
               </td>
               {Array.from({ length: capacity + 1 }, (_, c) => {
@@ -89,11 +89,11 @@ export default function KnapsackVisualizer({
                 return (
                   <td
                     key={c}
-                    className="w-8 h-8 text-center text-xs font-mono border border-border"
+                    className="w-8 h-8 text-center text-xs font-mono border border-rule"
                     style={{
                       backgroundColor: cell ? `${cellColor(cell.decision)}33` : "transparent",
                       boxShadow: isCurrent ? `inset 0 0 0 2px ${COLOR_CURRENT_RING}` : "none",
-                      color: "#F5F7FA",
+                      color: "#F3EFE6",
                     }}
                   >
                     {cell ? cell.value : ""}
@@ -105,7 +105,7 @@ export default function KnapsackVisualizer({
         </tbody>
       </table>
 
-      <div className="text-center text-text-secondary text-sm font-body my-4 h-5">
+      <div className="text-center text-fog text-sm font-body my-4 h-5">
         {isFinished
           ? `Done — Max value: ${maxValue} · Selected items: [${selectedItems.join(", ")}]`
           : currentStep
@@ -114,36 +114,36 @@ export default function KnapsackVisualizer({
       </div>
 
       <div className="flex items-center justify-center gap-3 flex-wrap">
-        <button onClick={() => { setStepIndex(0); setIsPlaying(false); }} className="p-2 rounded-md hover:bg-bg-tertiary text-text-secondary" aria-label="Reset">
+        <button onClick={() => { setStepIndex(0); setIsPlaying(false); }} className="p-2 rounded-md hover:bg-paper2 text-fog" aria-label="Reset">
           <RotateCcw size={18} />
         </button>
-        <button onClick={() => setStepIndex((s) => Math.max(0, s - 1))} className="p-2 rounded-md hover:bg-bg-tertiary text-text-secondary" aria-label="Step back">
+        <button onClick={() => setStepIndex((s) => Math.max(0, s - 1))} className="p-2 rounded-md hover:bg-paper2 text-fog" aria-label="Step back">
           <SkipBack size={18} />
         </button>
-        <button onClick={() => setIsPlaying((p) => !p)} className="p-3 rounded-md bg-accent-primary hover:bg-accent-primary-hover text-white" aria-label={isPlaying ? "Pause" : "Play"}>
+        <button onClick={() => setIsPlaying((p) => !p)} className="p-3 rounded-md bg-signal hover:bg-signal-bright text-white" aria-label={isPlaying ? "Pause" : "Play"}>
           {isPlaying ? <Pause size={18} /> : <Play size={18} />}
         </button>
-        <button onClick={() => setStepIndex((s) => Math.min(totalSteps, s + 1))} className="p-2 rounded-md hover:bg-bg-tertiary text-text-secondary" aria-label="Step forward">
+        <button onClick={() => setStepIndex((s) => Math.min(totalSteps, s + 1))} className="p-2 rounded-md hover:bg-paper2 text-fog" aria-label="Step forward">
           <SkipForward size={18} />
         </button>
         <button
           onClick={() => setStepIndex(totalSteps)}
-          className="text-xs text-text-secondary hover:text-text-primary underline ml-2"
+          className="text-xs text-fog hover:text-chalk underline ml-2"
         >
           Skip to end
         </button>
         <div className="flex items-center gap-2 ml-4">
-          <label className="text-xs text-text-secondary font-body">Speed</label>
+          <label className="text-xs text-fog font-body">Speed</label>
           <input
             type="range" min={20} max={300} step={20}
             value={320 - speedMs}
             onChange={(e) => setSpeedMs(320 - Number(e.target.value))}
-            className="accent-accent-primary"
+            className="accent-signal"
           />
         </div>
       </div>
 
-      <div className="flex justify-center gap-4 mt-4 text-xs text-text-secondary font-body">
+      <div className="flex justify-center gap-4 mt-4 text-xs text-fog font-body">
         <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm" style={{ backgroundColor: `${COLOR_INCLUDE}33` }} /> include</span>
         <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm" style={{ backgroundColor: `${COLOR_EXCLUDE}33` }} /> exclude</span>
         <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm" style={{ backgroundColor: `${COLOR_SKIP}33` }} /> too heavy</span>

@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { executeGraphAlgorithm, type GraphExecuteResponse } from "@/lib/graphApi";
 import GraphVisualizer from "@/components/GraphVisualizer";
+import TopBar from "@/components/ui/TopBar";
+import ComplexityBadge from "@/components/ui/ComplexityBadge";
 
 // A small fixed example graph for v1 — a full graph-builder UI is a
 // separate future task (see docs/Phases.md Phase 7 remaining scope).
@@ -36,11 +38,14 @@ export default function GraphTraversalLabPage() {
   }
 
   return (
-    <main className="min-h-screen px-6 py-12 max-w-3xl mx-auto">
-      <h1 className="font-heading text-2xl font-bold text-text-primary mb-2">
-        BFS / DFS — Algorithm Lab
-      </h1>
-      <p className="text-text-secondary text-sm mb-6 font-body">
+    <>
+      <TopBar />
+      <main className="min-h-screen px-6 py-12 max-w-3xl mx-auto">
+      <div className="flex items-center gap-3 mb-2">
+        <h1 className="font-display text-2xl text-chalk">BFS / DFS</h1>
+        <ComplexityBadge notation="O(V + E)" />
+      </div>
+      <p className="text-fog text-sm mb-6 font-body">
         Compare Breadth-First and Depth-First traversal on the same example
         graph. Notice how BFS explores level by level while DFS goes deep
         first.
@@ -50,17 +55,17 @@ export default function GraphTraversalLabPage() {
         <select
           value={algorithm}
           onChange={(e) => setAlgorithm(e.target.value as "bfs" | "dfs")}
-          className="rounded-md bg-bg-secondary border border-border px-3 py-2 text-text-primary text-sm"
+          className="rounded-md bg-paper border border-rule px-3 py-2 text-chalk text-sm"
         >
           <option value="bfs">BFS (Breadth-First Search)</option>
           <option value="dfs">DFS (Depth-First Search)</option>
         </select>
 
-        <label className="text-sm text-text-secondary">Start node:</label>
+        <label className="text-sm text-fog">Start node:</label>
         <select
           value={startNode}
           onChange={(e) => setStartNode(Number(e.target.value))}
-          className="rounded-md bg-bg-secondary border border-border px-3 py-2 text-text-primary text-sm"
+          className="rounded-md bg-paper border border-rule px-3 py-2 text-chalk text-sm"
         >
           {Object.keys(EXAMPLE_GRAPH).map((id) => (
             <option key={id} value={id}>{id}</option>
@@ -70,22 +75,30 @@ export default function GraphTraversalLabPage() {
         <button
           onClick={handleRun}
           disabled={loading}
-          className="rounded-md bg-accent-primary hover:bg-accent-primary-hover disabled:opacity-50 text-white px-5 py-2 text-sm font-body"
+          className="rounded-md bg-signal hover:bg-signal-bright disabled:opacity-50 text-ink font-semibold px-5 py-2 text-sm font-body"
         >
           {loading ? "Running..." : "Run"}
         </button>
       </div>
 
-      {error && <p className="text-error text-sm mb-4 font-body">{error}</p>}
+      {error && <p className="text-brick text-sm mb-4 font-body">{error}</p>}
 
       {data && (
         <>
           <GraphVisualizer trace={data.trace} adjacency={EXAMPLE_GRAPH} />
-          <p className="text-text-secondary text-xs mt-4 font-mono text-center">
+          <p className="text-fog text-xs mt-4 font-mono text-center">
             {data.trace.length} steps · {data.execution_time_ms}ms execution time
           </p>
+          {data.saved ? (
+            <p className="text-moss text-xs mt-1 font-mono text-center">Saved to history</p>
+          ) : (
+            <p className="text-fog text-xs mt-1 font-mono text-center">
+              <a href="/login" className="text-signal hover:text-signal-bright">Sign in</a> to save this run
+            </p>
+          )}
         </>
       )}
     </main>
+    </>
   );
 }

@@ -25,3 +25,4 @@ class WeightedGraphExecuteResponse(BaseModel):
     trace: list[WeightedGraphTraceStepSchema]
     distances: dict[str, float | None]
     execution_time_ms: float
+    saved: bool = False

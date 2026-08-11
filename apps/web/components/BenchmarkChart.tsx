@@ -17,7 +17,7 @@ interface BenchmarkChartProps {
 
 // Sorting category color from docs/Design.md Section 2.4 — all benchmarked
 // algorithms here are sorting algorithms in v1.
-const BAR_COLOR = "#6366F1";
+const BAR_COLOR = "#E8A33D";
 
 export default function BenchmarkChart({ results }: BenchmarkChartProps) {
   const timeData = results.map((r) => ({
@@ -34,7 +34,7 @@ export default function BenchmarkChart({ results }: BenchmarkChartProps) {
   }));
 
   return (
-    <div className="w-full rounded-lg border border-border bg-bg-primary p-6">
+    <div className="w-full rounded-lg border border-rule bg-ink p-6">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <ChartBlock title="Execution Time (ms)" data={timeData} dataKey="Time (ms)" />
         <ChartBlock title="Peak Memory (KB)" data={memoryData} dataKey="Memory (KB)" />
@@ -44,7 +44,7 @@ export default function BenchmarkChart({ results }: BenchmarkChartProps) {
       {/* Results table */}
       <table className="w-full text-sm font-mono mt-8">
         <thead>
-          <tr className="border-b border-border text-text-secondary text-xs">
+          <tr className="border-b border-rule text-fog text-xs">
             <th className="text-left py-2">Algorithm</th>
             <th className="text-right py-2">Time (ms)</th>
             <th className="text-right py-2">Memory (KB)</th>
@@ -54,18 +54,18 @@ export default function BenchmarkChart({ results }: BenchmarkChartProps) {
         </thead>
         <tbody>
           {results.map((r) => (
-            <tr key={r.algorithm_id} className="border-b border-border">
-              <td className="py-2 text-text-primary">{r.algorithm_id}</td>
-              <td className="py-2 text-right text-text-primary">{r.time_ms.toFixed(3)}</td>
-              <td className="py-2 text-right text-text-primary">{r.memory_kb.toFixed(2)}</td>
-              <td className="py-2 text-right text-text-primary">{r.comparisons}</td>
+            <tr key={r.algorithm_id} className="border-b border-rule">
+              <td className="py-2 text-chalk">{r.algorithm_id}</td>
+              <td className="py-2 text-right text-chalk">{r.time_ms.toFixed(3)}</td>
+              <td className="py-2 text-right text-chalk">{r.memory_kb.toFixed(2)}</td>
+              <td className="py-2 text-right text-chalk">{r.comparisons}</td>
               <td className="py-2 text-right">
                 {r.error ? (
-                  <span className="text-error">error</span>
+                  <span className="text-brick">error</span>
                 ) : r.result_correct ? (
-                  <span className="text-success">✓</span>
+                  <span className="text-moss">✓</span>
                 ) : (
-                  <span className="text-error">✗</span>
+                  <span className="text-brick">✗</span>
                 )}
               </td>
             </tr>
@@ -87,17 +87,17 @@ function ChartBlock({
 }) {
   return (
     <div>
-      <p className="text-xs text-text-secondary font-body mb-2 uppercase tracking-wide">
+      <p className="text-xs text-fog font-body mb-2 uppercase tracking-wide">
         {title}
       </p>
       <ResponsiveContainer width="100%" height={180}>
         <BarChart data={data}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#232936" opacity={0.4} />
-          <XAxis dataKey="name" tick={{ fill: "#9AA4B2", fontSize: 11 }} />
-          <YAxis tick={{ fill: "#9AA4B2", fontSize: 11 }} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#35322B" opacity={0.4} />
+          <XAxis dataKey="name" tick={{ fill: "#A39B8B", fontSize: 11 }} />
+          <YAxis tick={{ fill: "#A39B8B", fontSize: 11 }} />
           <Tooltip
-            contentStyle={{ backgroundColor: "#1A1F2B", border: "1px solid #232936", borderRadius: 8 }}
-            labelStyle={{ color: "#F5F7FA" }}
+            contentStyle={{ backgroundColor: "#252219", border: "1px solid #35322B", borderRadius: 8 }}
+            labelStyle={{ color: "#F3EFE6" }}
           />
           <Bar dataKey={dataKey} fill={BAR_COLOR} radius={[4, 4, 0, 0]} />
         </BarChart>

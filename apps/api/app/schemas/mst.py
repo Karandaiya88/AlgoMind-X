@@ -25,3 +25,4 @@ class MSTExecuteResponse(BaseModel):
     mst_edges: list[list[int]]
     total_weight: int
     execution_time_ms: float
+    saved: bool = False

@@ -1,3 +1,5 @@
+import { getStoredToken } from "@/lib/auth-context";
+
 export interface BenchmarkAlgorithmResult {
   algorithm_id: string;
   time_ms: number;
@@ -11,15 +13,28 @@ export interface BenchmarkRunResponse {
   status: string;
   input_size: number;
   results: BenchmarkAlgorithmResult[];
+  saved: boolean;
+}
+
+export interface BenchmarkHistoryEntry {
+  id: string;
+  input_size: number;
+  algorithm_ids: string[];
+  results: BenchmarkAlgorithmResult[];
+  created_at: string;
 }
 
 export async function runBenchmark(
   algorithmIds: string[],
   values: number[]
 ): Promise<BenchmarkRunResponse> {
+  const token = getStoredToken();
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (token) headers["Authorization"] = `Bearer ${token}`;
+
   const res = await fetch(`/api/backend/benchmark/run`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify({
       algorithm_ids: algorithmIds,
       dataset: { values },
@@ -32,4 +47,21 @@ export async function runBenchmark(
   }
 
   return res.json();
+}
+
+export async function fetchBenchmarkHistory(): Promise<BenchmarkHistoryEntry[]> {
+  const token = getStoredToken();
+  if (!token) throw new Error("Sign in to view your benchmark history.");
+
+  const res = await fetch(`/api/backend/benchmark/history`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => null);
+    throw new Error(body?.error?.message || `Request failed: ${res.status}`);
+  }
+
+  const data = await res.json();
+  return data.runs;
 }

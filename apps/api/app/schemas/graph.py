@@ -26,3 +26,4 @@ class GraphExecuteResponse(BaseModel):
     trace: list[GraphTraceStepSchema]
     result: list[int]
     execution_time_ms: float
+    saved: bool = False

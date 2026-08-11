@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { executeAlgorithm, type ExecuteResponse } from "@/lib/api";
 import AlgorithmVisualizer from "@/components/AlgorithmVisualizer";
+import TopBar from "@/components/ui/TopBar";
+import Button from "@/components/ui/Button";
+import ComplexityBadge from "@/components/ui/ComplexityBadge";
 
 const DEFAULT_INPUT = "5, 3, 8, 1, 9, 2, 7";
 
@@ -40,44 +43,50 @@ export default function QuickSortLabPage() {
   }
 
   return (
-    <main className="min-h-screen px-6 py-12 max-w-3xl mx-auto">
-      <h1 className="font-heading text-2xl font-bold text-text-primary mb-2">
-        Quick Sort — Algorithm Lab
-      </h1>
-      <p className="text-text-secondary text-sm mb-6 font-body">
-        Enter comma-separated numbers and watch Quick Sort execute step by
-        step. Try an already-sorted list to see its worst-case behavior.
-      </p>
+    <>
+      <TopBar />
+      <main className="min-h-screen px-6 py-12 max-w-3xl mx-auto">
+        <div className="flex items-center gap-3 mb-2">
+          <h1 className="font-display text-2xl text-chalk">Quick Sort</h1>
+          <ComplexityBadge notation="O(n log n)" />
+        </div>
+        <p className="text-fog text-sm mb-6 font-body leading-relaxed max-w-xl">
+          Enter comma-separated numbers and watch Quick Sort execute step by
+          step. Try an already-sorted list to see its worst-case behavior
+          show up in the trace.
+        </p>
 
-      <div className="flex gap-3 mb-6">
-        <input
-          value={inputText}
-          onChange={(e) => setInputText(e.target.value)}
-          className="flex-1 rounded-md bg-bg-secondary border border-border px-3 py-2 text-text-primary font-mono text-sm focus:outline-none focus:ring-1 focus:ring-accent-primary"
-          placeholder="5, 3, 8, 1, 9"
-        />
-        <button
-          onClick={handleRun}
-          disabled={loading}
-          className="rounded-md bg-accent-primary hover:bg-accent-primary-hover disabled:opacity-50 text-white px-5 py-2 text-sm font-body"
-        >
-          {loading ? "Running..." : "Run"}
-        </button>
-      </div>
+        <div className="flex gap-3 mb-6">
+          <input
+            value={inputText}
+            onChange={(e) => setInputText(e.target.value)}
+            className="flex-1 rounded-sm bg-paper border border-rule px-3 py-2 text-chalk font-mono text-sm focus:outline-none focus:border-signal"
+            placeholder="5, 3, 8, 1, 9"
+          />
+          <Button onClick={handleRun} disabled={loading}>
+            {loading ? "Running…" : "Run"}
+          </Button>
+        </div>
 
-      {error && (
-        <p className="text-error text-sm mb-4 font-body">{error}</p>
-      )}
+        {error && <p className="text-brick text-sm mb-4 font-body">{error}</p>}
 
-      {data && (
-        <>
-          <AlgorithmVisualizer trace={data.trace} initialValues={values} />
-          <p className="text-text-secondary text-xs mt-4 font-mono text-center">
-            {data.trace.length} steps · {data.execution_time_ms}ms execution
-            time
-          </p>
-        </>
-      )}
-    </main>
+        {data && (
+          <>
+            <AlgorithmVisualizer trace={data.trace} initialValues={values} />
+            <p className="text-fog text-xs mt-4 font-mono text-center">
+              {data.trace.length} steps · {data.execution_time_ms}ms execution
+              time
+            </p>
+            {data.saved ? (
+              <p className="text-moss text-xs mt-1 font-mono text-center">Saved to history</p>
+            ) : (
+              <p className="text-fog text-xs mt-1 font-mono text-center">
+                <a href="/login" className="text-signal hover:text-signal-bright">Sign in</a> to save this run
+              </p>
+            )}
+          </>
+        )}
+      </main>
+    </>
   );
 }

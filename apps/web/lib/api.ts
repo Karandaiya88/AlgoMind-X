@@ -1,3 +1,5 @@
+import { getStoredToken } from "@/lib/auth-context";
+
 export interface TraceStep {
   step: number;
   action: string;
@@ -10,15 +12,20 @@ export interface ExecuteResponse {
   trace: TraceStep[];
   result: number[];
   execution_time_ms: number;
+  saved?: boolean;
 }
 
 export async function executeAlgorithm(
   algorithmId: string,
   values: number[]
 ): Promise<ExecuteResponse> {
+  const authHeaders: Record<string, string> = { "Content-Type": "application/json" };
+  const token = getStoredToken();
+  if (token) authHeaders["Authorization"] = `Bearer ${token}`;
+
   const res = await fetch(`/api/backend/algorithms/${algorithmId}/execute`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: authHeaders,
     body: JSON.stringify({
       input: { type: "array", values },
       options: { trace: true },

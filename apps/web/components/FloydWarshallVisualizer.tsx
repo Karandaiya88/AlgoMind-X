@@ -10,8 +10,8 @@ interface FloydWarshallVisualizerProps {
   hasNegativeCycle: boolean;
 }
 
-const COLOR_UPDATED = "#F59E0B"; // --warning — cell improved this step
-const COLOR_CURRENT_RING = "#6366F1";
+const COLOR_UPDATED = "#B87F2C"; // --signal-dim — cell improved this step
+const COLOR_CURRENT_RING = "#E8A33D";
 
 export default function FloydWarshallVisualizer({
   trace,
@@ -55,9 +55,9 @@ export default function FloydWarshallVisualizer({
     : null;
 
   return (
-    <div className="w-full rounded-lg border border-border bg-bg-primary p-6 overflow-x-auto">
+    <div className="w-full rounded-lg border border-rule bg-ink p-6 overflow-x-auto">
       {hasNegativeCycle && (
-        <p className="text-warning text-xs font-body mb-3 text-center">
+        <p className="text-signal text-xs font-body mb-3 text-center">
           ⚠ Negative cycle detected — shortest paths through affected nodes are undefined.
         </p>
       )}
@@ -65,27 +65,27 @@ export default function FloydWarshallVisualizer({
       <table className="border-collapse mx-auto">
         <thead>
           <tr>
-            <th className="text-xs text-text-secondary font-mono p-1">i \ j</th>
+            <th className="text-xs text-fog font-mono p-1">i \ j</th>
             {nodeIds.map((id) => (
-              <th key={id} className="text-xs text-text-secondary font-mono p-1 w-10">{id}</th>
+              <th key={id} className="text-xs text-fog font-mono p-1 w-10">{id}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {nodeIds.map((rowId, i) => (
             <tr key={rowId}>
-              <td className="text-xs text-text-secondary font-mono p-1">{rowId}</td>
+              <td className="text-xs text-fog font-mono p-1">{rowId}</td>
               {nodeIds.map((colId, j) => {
                 const isCurrent = currentStep?.i === i && currentStep?.j === j;
                 const isJustUpdated = justUpdated?.i === i && justUpdated?.j === j;
                 return (
                   <td
                     key={colId}
-                    className="w-10 h-10 text-center text-xs font-mono border border-border"
+                    className="w-10 h-10 text-center text-xs font-mono border border-rule"
                     style={{
                       backgroundColor: isJustUpdated ? `${COLOR_UPDATED}44` : "transparent",
                       boxShadow: isCurrent ? `inset 0 0 0 2px ${COLOR_CURRENT_RING}` : "none",
-                      color: "#F5F7FA",
+                      color: "#F3EFE6",
                     }}
                   >
                     {matrix[i][j] === null ? "∞" : matrix[i][j]}
@@ -97,7 +97,7 @@ export default function FloydWarshallVisualizer({
         </tbody>
       </table>
 
-      <div className="text-center text-text-secondary text-sm font-body my-4 h-5">
+      <div className="text-center text-fog text-sm font-body my-4 h-5">
         {isFinished
           ? "Done — all-pairs shortest distances computed"
           : currentStep
@@ -106,28 +106,28 @@ export default function FloydWarshallVisualizer({
       </div>
 
       <div className="flex items-center justify-center gap-3 flex-wrap">
-        <button onClick={() => { setStepIndex(0); setIsPlaying(false); }} className="p-2 rounded-md hover:bg-bg-tertiary text-text-secondary" aria-label="Reset">
+        <button onClick={() => { setStepIndex(0); setIsPlaying(false); }} className="p-2 rounded-md hover:bg-paper2 text-fog" aria-label="Reset">
           <RotateCcw size={18} />
         </button>
-        <button onClick={() => setStepIndex((s) => Math.max(0, s - 1))} className="p-2 rounded-md hover:bg-bg-tertiary text-text-secondary" aria-label="Step back">
+        <button onClick={() => setStepIndex((s) => Math.max(0, s - 1))} className="p-2 rounded-md hover:bg-paper2 text-fog" aria-label="Step back">
           <SkipBack size={18} />
         </button>
-        <button onClick={() => setIsPlaying((p) => !p)} className="p-3 rounded-md bg-accent-primary hover:bg-accent-primary-hover text-white" aria-label={isPlaying ? "Pause" : "Play"}>
+        <button onClick={() => setIsPlaying((p) => !p)} className="p-3 rounded-md bg-signal hover:bg-signal-bright text-white" aria-label={isPlaying ? "Pause" : "Play"}>
           {isPlaying ? <Pause size={18} /> : <Play size={18} />}
         </button>
-        <button onClick={() => setStepIndex((s) => Math.min(totalSteps, s + 1))} className="p-2 rounded-md hover:bg-bg-tertiary text-text-secondary" aria-label="Step forward">
+        <button onClick={() => setStepIndex((s) => Math.min(totalSteps, s + 1))} className="p-2 rounded-md hover:bg-paper2 text-fog" aria-label="Step forward">
           <SkipForward size={18} />
         </button>
-        <button onClick={() => setStepIndex(totalSteps)} className="text-xs text-text-secondary hover:text-text-primary underline ml-2">
+        <button onClick={() => setStepIndex(totalSteps)} className="text-xs text-fog hover:text-chalk underline ml-2">
           Skip to end
         </button>
         <div className="flex items-center gap-2 ml-4">
-          <label className="text-xs text-text-secondary font-body">Speed</label>
+          <label className="text-xs text-fog font-body">Speed</label>
           <input
             type="range" min={10} max={200} step={10}
             value={210 - speedMs}
             onChange={(e) => setSpeedMs(210 - Number(e.target.value))}
-            className="accent-accent-primary"
+            className="accent-signal"
           />
         </div>
       </div>

@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.routers import algorithms, benchmark, floyd_warshall, graph, knapsack, mst, n_queens, report, weighted_graph
+from app.routers import algorithms, auth, benchmark, floyd_warshall, graph, knapsack, mst, n_queens, report, runs, weighted_graph
 
 app = FastAPI(
     title="AlgoMind X API",
@@ -18,6 +18,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth.router, prefix="/api/v1/auth", tags=["auth"])
 app.include_router(algorithms.router, prefix="/api/v1/algorithms", tags=["algorithms"])
 app.include_router(graph.router, prefix="/api/v1/graph", tags=["graph"])
 app.include_router(weighted_graph.router, prefix="/api/v1/weighted-graph", tags=["weighted-graph"])
@@ -26,6 +27,7 @@ app.include_router(knapsack.router, prefix="/api/v1/knapsack", tags=["knapsack"]
 app.include_router(floyd_warshall.router, prefix="/api/v1/floyd-warshall", tags=["floyd-warshall"])
 app.include_router(n_queens.router, prefix="/api/v1/n-queens", tags=["n-queens"])
 app.include_router(benchmark.router, prefix="/api/v1/benchmark", tags=["benchmark"])
+app.include_router(runs.router, prefix="/api/v1/runs", tags=["runs"])
 app.include_router(report.router, prefix="/api/v1/reports", tags=["reports"])
 
 

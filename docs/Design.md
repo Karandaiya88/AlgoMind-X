@@ -1,159 +1,156 @@
 # AlgoMind X — Design System
 
-**Version:** 1.0
+**Version:** 2.0 — "Lab Notebook + REPL Trace"
 **Status:** Living Document
-**Theme:** Dark, Professional, Data-Driven
 **Last Updated:** July 2026
+
+---
+
+## 0. Version Note
+
+v1.0 of this document specified a generic dark-theme-with-indigo-accent
+system, common to countless AI/SaaS dashboards. It shipped, was reviewed,
+and read as templated rather than intentional. v2.0 replaces it with a
+palette and typographic system derived specifically from what this
+product does — trace an algorithm's execution step by step, the way a
+lab notebook or a REPL session would.
 
 ---
 
 ## 1. Design Philosophy
 
-AlgoMind X should feel like a **professional engineering tool**, not a toy educational app — closer to a DevTools dashboard or an analytics platform than a typical "learning app." The visual language should communicate precision, trust, and clarity, since the product's core value is *data-backed decision-making*.
-
-Principles:
-- **Dark-first, not dark-only.** Primary theme is dark; a light theme can follow post-v1 but is not the design priority.
-- **Data is the hero.** Charts, benchmark numbers, and visualizations should never compete with decorative UI — the interface recedes, the data leads.
-- **Calm, not flashy.** Motion (Framer Motion) is used for clarity (state transitions, step animations), never for decoration alone.
+AlgoMind X's core mechanic is watching computation happen one step at a
+time. The design leans into that directly: the visual language borrows
+from two real, specific artifacts — a CS lab notebook (ruled paper,
+complexity notation as marginalia) and a live REPL/terminal trace
+(monospace status lines, a blinking cursor). Nothing here is decorative;
+every structural device (the complexity badges, the prompt-line status
+text) carries real information a DAA student would actually want.
 
 ---
 
 ## 2. Color System
 
-### 2.1 Base Palette (Dark Theme)
-
 | Token | Hex | Usage |
 |---|---|---|
-| `--bg-primary` | `#0B0E14` | App background |
-| `--bg-secondary` | `#12161F` | Cards, panels |
-| `--bg-tertiary` | `#1A1F2B` | Nested surfaces, hover states |
-| `--border` | `#232936` | Borders, dividers |
-| `--text-primary` | `#F5F7FA` | Primary text |
-| `--text-secondary` | `#9AA4B2` | Secondary/muted text |
-| `--text-disabled` | `#5A6472` | Disabled states |
+| `ink` | `#14130F` | Base background — warm graphite-black |
+| `paper` | `#1D1B17` | Elevated surfaces (cards, visualizer canvas) |
+| `paper2` | `#252219` | Nested/hover surfaces |
+| `rule` | `#35322B` | Borders, hairlines, gridlines |
+| `chalk` | `#F3EFE6` | Primary text — warm off-white |
+| `fog` | `#A39B8B` | Secondary/muted text |
+| `dust` | `#6B6459` | Disabled/tertiary text |
+| `signal` | `#E8A33D` | **Primary accent** — amber, evokes CRT-terminal phosphor; used for active trace steps, complexity badges, primary buttons |
+| `signal-dim` / `signal-bright` | `#B87F2C` / `#F5B95C` | Hover/pressed states |
+| `moss` | `#7FA287` | Success / visited / completed states |
+| `brick` | `#C1584A` | Error / reject / negative states |
+| `wire` | `#5C8AA6` | Info / structural accent (edges, secondary highlights) |
 
-### 2.2 Brand / Accent
+**Why amber, not indigo:** indigo-on-near-black is the default accent for
+most AI-generated tech products right now — it reads as "template," not
+"choice." Amber ties to a specific, real piece of computing history
+(phosphor terminal displays) that's thematically appropriate for a tool
+about watching programs execute.
 
-| Token | Hex | Usage |
-|---|---|---|
-| `--accent-primary` | `#6366F1` (Indigo) | Primary CTAs, active states, links |
-| `--accent-primary-hover` | `#4F46E5` | Hover state for primary accent |
-| `--accent-secondary` | `#14B8A6` (Teal) | Secondary highlights, AI Engine branding |
-
-### 2.3 Semantic Colors
-
-| Token | Hex | Usage |
-|---|---|---|
-| `--success` | `#22C55E` | Success states, "best performer" highlight |
-| `--warning` | `#F59E0B` | Warnings, high resource usage |
-| `--error` | `#EF4444` | Errors, algorithm failures |
-| `--info` | `#3B82F6` | Informational states |
-
-### 2.4 Algorithm Category Colors (for charts/badges)
+### Category Colors (charts/badges)
 
 | Category | Hex |
 |---|---|
-| Sorting | `#6366F1` (Indigo) |
-| Graph — MST | `#14B8A6` (Teal) |
-| Graph — Shortest Path | `#3B82F6` (Blue) |
-| Graph — Traversal | `#8B5CF6` (Violet) |
-| Dynamic Programming | `#F59E0B` (Amber) |
-| Backtracking | `#EC4899` (Pink) |
-
-*Rationale: distinct hues per category make Benchmark/Analytics charts scannable at a glance without relying on labels alone.*
+| Sorting | `#E8A33D` (signal) |
+| Graph — MST | `#7FA287` (moss) |
+| Graph — Shortest Path | `#5C8AA6` (wire) |
+| Graph — Traversal | `#B491C8` |
+| Dynamic Programming | `#D4A857` |
+| Backtracking | `#C1584A` (brick) |
 
 ---
 
 ## 3. Typography
 
-| Role | Font | Weight | Usage |
-|---|---|---|---|
-| Headings | **Poppins** | 600 / 700 | Page titles, section headers, hero text |
-| Body / UI | **Inter** | 400 / 500 | Body copy, labels, buttons, forms |
-| Code / Data | **JetBrains Mono** (recommended addition) | 400 | Code snippets, algorithm pseudocode, numeric benchmark values |
+| Role | Font | Usage |
+|---|---|---|
+| Display | **Spectral** (serif, italic for wordmark/eyebrows) | Headings only, used with restraint — textbook lineage |
+| Body | **IBM Plex Sans** | UI text, labels, descriptions |
+| Data / Trace | **IBM Plex Mono** | ALL numbers: trace status lines, complexity notation, step counters, board coordinates |
 
-### Type Scale (desktop)
-
-| Token | Size | Line Height | Usage |
-|---|---|---|---|
-| `text-display` | 40px | 48px | Landing page hero |
-| `text-h1` | 32px | 40px | Page titles |
-| `text-h2` | 24px | 32px | Section headers |
-| `text-h3` | 20px | 28px | Card titles |
-| `text-body` | 16px | 24px | Default body text |
-| `text-small` | 14px | 20px | Secondary text, captions |
-| `text-xs` | 12px | 16px | Labels, badges, timestamps |
+IBM Plex Sans and Plex Mono are a real designed pair (same type family,
+built to work together) — not two unrelated fonts forced into
+cooperation. Spectral is used sparingly: page titles and the wordmark
+only, never body copy.
 
 ---
 
-## 4. Spacing & Layout
+## 4. Signature Element — Complexity Notation as Structure
 
-- **Base unit:** 4px grid (Tailwind default spacing scale — use it, don't invent a parallel system).
-- **Container max-width:** 1440px for dashboard/data-heavy screens; 1200px for content/marketing pages.
-- **Card padding:** 24px default, 16px for compact/dense data cards (e.g., analytics widgets).
-- **Border radius:** `--radius-sm: 6px` (badges, inputs), `--radius-md: 10px` (cards), `--radius-lg: 16px` (modals, major panels).
-
----
-
-## 5. Iconography
-
-- **Icon set:** Lucide (consistent stroke-based style, matches the "engineering tool" aesthetic).
-- **Default stroke width:** 1.5px–2px.
-- **Sizing:** 16px (inline/small), 20px (default UI), 24px (section headers/emphasis).
+Instead of generic "01 / 02 / 03" numbering on the home page's algorithm
+index, each entry is labeled with its **actual Big-O complexity**
+(`O(n log n)`, `O(V+E)`, `O(N!)`, etc.), rendered in a bordered mono badge
+(`components/ui/ComplexityBadge.tsx`). This is real, load-bearing content
+for a DAA audience — complexity class is the single most important fact
+about any algorithm in this catalog — not decoration standing in for a
+sequence number.
 
 ---
 
-## 6. Component Guidelines
+## 5. The REPL Trace Motif
 
-### 6.1 Cards
-- Background: `--bg-secondary`, border: 1px `--border`, radius: `--radius-md`.
-- Hover (interactive cards only): subtle background shift to `--bg-tertiary`, no heavy shadows (dark theme — shadows are less effective; use border/background shifts instead).
-
-### 6.2 Buttons
-| Variant | Style |
-|---|---|
-| Primary | `--accent-primary` background, white text, `--accent-primary-hover` on hover |
-| Secondary | Transparent background, `--border` outline, `--text-primary` text |
-| Destructive | `--error` background, used sparingly (e.g., delete report) |
-| Ghost | No background, `--text-secondary`, used for tertiary actions |
-
-### 6.3 Charts (Benchmark/Analytics)
-- Use category colors from §2.4 consistently across every chart — an algorithm's color should never change between screens.
-- Gridlines: `--border` at reduced opacity (~40%) — visible but not competing with data.
-- Tooltips: `--bg-tertiary` background with `--border` outline, `--text-primary` value text.
-
-### 6.4 Algorithm Visualizer Canvas
-- Distinct background (`--bg-primary`, slightly darker than surrounding cards) to visually separate "the stage" from "the UI chrome."
-- Active/compared elements: `--accent-primary` highlight.
-- Sorted/completed elements: `--success` highlight.
-- Elements being swapped/processed: `--warning` highlight (transient state).
+Every visualizer's status line (`components/ui/PromptLine.tsx`) is styled
+like a terminal prompt: a `›` chevron, monospace text, and a blinking
+cursor block (`animate-blink`, respects `prefers-reduced-motion`). This
+ties every lab page back to the same underlying idea — you're watching a
+trace execute — rather than each visualizer inventing its own status
+treatment.
 
 ---
 
-## 7. Motion (Framer Motion)
+## 6. Layout & Components
 
-- **Purpose-driven only:** motion communicates state change (a comparison happening, a node being visited, a value swapping) — never purely decorative.
-- **Default transition:** `ease-out`, 200–300ms for UI transitions (panel opens, modal appears).
-- **Visualizer step transitions:** speed is user-controlled (via playback speed slider), default ~500ms per step for a legible pace.
-- **Avoid:** bouncy/springy easing on data-heavy screens — it reads as playful, which undercuts the "professional tool" positioning. Reserve spring easing for lightweight marketing/landing page moments only.
+- **Border radius:** small and rectangular (`sm: 3px`, `md: 5px`,
+  `lg: 8px`) — a "lab equipment control" feel, not the soft rounded-full
+  pill look common to SaaS dashboards.
+- **Buttons** (`components/ui/Button.tsx`): mono, uppercase, small tracking.
+  Primary = amber fill; secondary = outlined, amber on hover.
+- **Home page ("Lab Index"):** a ruled table-of-contents, grouped by
+  category the way a textbook TOC would be, each row showing complexity
+  badge → name (serif) → category (mono eyebrow) → arrow.
+- **Background texture:** a barely-visible horizontal rule pattern
+  (`app/globals.css`) — reinforces "ruled paper" without being loud.
+
+---
+
+## 7. Motion
+
+Restrained, per the frontend-design principle of spending boldness in one
+place: the prompt-line cursor blink is the signature animation. Visualizer
+step transitions remain purpose-driven (state changes only). No page-load
+choreography or decorative hover effects beyond a simple underline/arrow
+shift — extra motion reads as "AI-generated" faster than almost anything
+else.
 
 ---
 
 ## 8. Accessibility
 
-- Minimum contrast ratio: 4.5:1 for body text against background (verify all `--text-secondary` on `--bg-*` combinations).
-- All interactive elements keyboard-navigable (visualizer playback controls included).
-- Color is never the *only* signal — e.g., "best performer" in benchmark results gets a badge/icon in addition to the `--success` color, for colorblind users.
-- Respect `prefers-reduced-motion` — visualizer animations should have a reduced-motion fallback (instant state jumps instead of animated transitions).
+- Minimum contrast ratio 4.5:1 verified for `chalk`/`fog` on `ink`/`paper`.
+- `:focus-visible` outline in `signal` amber on all interactive elements
+  (`app/globals.css`).
+- `prefers-reduced-motion` respected globally, including the cursor blink.
+- Color is never the only signal — e.g. MST edge states pair color with
+  line weight, not color alone.
 
 ---
 
-## 9. Responsive Behavior
+## 9. Rollout Status
 
-| Breakpoint | Width | Notes |
-|---|---|---|
-| Mobile | < 640px | Sidebar collapses to bottom nav or drawer; Visualizer switches to simplified/scrollable view |
-| Tablet | 640–1024px | Sidebar collapses to icon-only; charts stack vertically |
-| Desktop | > 1024px | Full sidebar + multi-column dashboard/benchmark layouts |
+**Fully migrated (as of this pass):** home page, all 10 lab pages, all 8
+visualizer components (`AlgorithmVisualizer`, `GraphVisualizer`,
+`WeightedGraphVisualizer`, `MSTVisualizer`, `KnapsackVisualizer`,
+`FloydWarshallVisualizer`, `NQueensVisualizer`, `BenchmarkChart`), shared
+`TopBar`/`ComplexityBadge`/`Button`/`PromptLine` components, design
+tokens, typography, global styles. Verified with `tsc --noEmit` (zero
+errors) after the full migration pass.
 
-The Algorithm Visualizer and Benchmark comparison charts are the most layout-sensitive components — test these first at every breakpoint before other screens.
+**Known remaining polish (not blocking, cosmetic only):** the home
+page's index rows use inline badge styling duplicated from
+`ComplexityBadge` rather than importing the component directly — low
+priority, same visual output either way.

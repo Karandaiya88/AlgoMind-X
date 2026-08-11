@@ -10,10 +10,10 @@ interface NQueensVisualizerProps {
   solutionCount: number;
 }
 
-const CELL_LIGHT = "#1A1F2B"; // --bg-tertiary
-const CELL_DARK = "#12161F"; // --bg-secondary
-const CELL_PLACING = "#6366F1"; // --accent-primary — just placed this step
-const CELL_BACKTRACK = "#EF4444"; // --error — just removed this step
+const CELL_LIGHT = "#252219"; // --bg-tertiary
+const CELL_DARK = "#1D1B17"; // --bg-secondary
+const CELL_PLACING = "#E8A33D"; // --signal — just placed this step
+const CELL_BACKTRACK = "#C1584A"; // --brick — just removed this step
 
 export default function NQueensVisualizer({ trace, n, solutionCount }: NQueensVisualizerProps) {
   const [stepIndex, setStepIndex] = useState(0);
@@ -42,9 +42,9 @@ export default function NQueensVisualizer({ trace, n, solutionCount }: NQueensVi
   }
 
   return (
-    <div className="w-full rounded-lg border border-border bg-bg-primary p-6">
+    <div className="w-full rounded-lg border border-rule bg-ink p-6">
       <div
-        className="mx-auto grid border border-border"
+        className="mx-auto grid border border-rule"
         style={{
           gridTemplateColumns: `repeat(${n}, ${cellSize}px)`,
           gridTemplateRows: `repeat(${n}, ${cellSize}px)`,
@@ -67,14 +67,14 @@ export default function NQueensVisualizer({ trace, n, solutionCount }: NQueensVi
                 className="flex items-center justify-center text-lg"
                 style={{ backgroundColor: bg, width: cellSize, height: cellSize }}
               >
-                {hasQueen && <span style={{ color: "#F5F7FA" }}>♛</span>}
+                {hasQueen && <span style={{ color: "#F3EFE6" }}>♛</span>}
               </div>
             );
           })
         )}
       </div>
 
-      <div className="text-center text-text-secondary text-sm font-body my-4 h-5">
+      <div className="text-center text-fog text-sm font-body my-4 h-5">
         {isFinished
           ? solutionCount > 0
             ? `Done — ${solutionCount} solution${solutionCount > 1 ? "s" : ""} found`
@@ -85,25 +85,25 @@ export default function NQueensVisualizer({ trace, n, solutionCount }: NQueensVi
       </div>
 
       <div className="flex items-center justify-center gap-3">
-        <button onClick={() => { setStepIndex(0); setIsPlaying(false); }} className="p-2 rounded-md hover:bg-bg-tertiary text-text-secondary" aria-label="Reset">
+        <button onClick={() => { setStepIndex(0); setIsPlaying(false); }} className="p-2 rounded-md hover:bg-paper2 text-fog" aria-label="Reset">
           <RotateCcw size={18} />
         </button>
-        <button onClick={() => setStepIndex((s) => Math.max(0, s - 1))} className="p-2 rounded-md hover:bg-bg-tertiary text-text-secondary" aria-label="Step back">
+        <button onClick={() => setStepIndex((s) => Math.max(0, s - 1))} className="p-2 rounded-md hover:bg-paper2 text-fog" aria-label="Step back">
           <SkipBack size={18} />
         </button>
-        <button onClick={() => setIsPlaying((p) => !p)} className="p-3 rounded-md bg-accent-primary hover:bg-accent-primary-hover text-white" aria-label={isPlaying ? "Pause" : "Play"}>
+        <button onClick={() => setIsPlaying((p) => !p)} className="p-3 rounded-md bg-signal hover:bg-signal-bright text-white" aria-label={isPlaying ? "Pause" : "Play"}>
           {isPlaying ? <Pause size={18} /> : <Play size={18} />}
         </button>
-        <button onClick={() => setStepIndex((s) => Math.min(totalSteps, s + 1))} className="p-2 rounded-md hover:bg-bg-tertiary text-text-secondary" aria-label="Step forward">
+        <button onClick={() => setStepIndex((s) => Math.min(totalSteps, s + 1))} className="p-2 rounded-md hover:bg-paper2 text-fog" aria-label="Step forward">
           <SkipForward size={18} />
         </button>
         <div className="flex items-center gap-2 ml-4">
-          <label className="text-xs text-text-secondary font-body">Speed</label>
+          <label className="text-xs text-fog font-body">Speed</label>
           <input
             type="range" min={50} max={800} step={50}
             value={850 - speedMs}
             onChange={(e) => setSpeedMs(850 - Number(e.target.value))}
-            className="accent-accent-primary"
+            className="accent-signal"
           />
         </div>
       </div>

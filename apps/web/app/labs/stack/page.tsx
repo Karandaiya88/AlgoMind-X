@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { executeAlgorithm, type ExecuteResponse } from "@/lib/api";
 import AlgorithmVisualizer from "@/components/AlgorithmVisualizer";
+import TopBar from "@/components/ui/TopBar";
+import ComplexityBadge from "@/components/ui/ComplexityBadge";
 
 // Encoding matches services/algorithm/stack.py: positive = push(value),
 // -1 = pop(), 0 = peek(). Documented inline for the user since it's not
@@ -39,11 +41,14 @@ export default function StackLabPage() {
   }
 
   return (
-    <main className="min-h-screen px-6 py-12 max-w-3xl mx-auto">
-      <h1 className="font-heading text-2xl font-bold text-text-primary mb-2">
-        Stack — Algorithm Lab
-      </h1>
-      <p className="text-text-secondary text-sm mb-6 font-body">
+    <>
+      <TopBar />
+      <main className="min-h-screen px-6 py-12 max-w-3xl mx-auto">
+      <div className="flex items-center gap-3 mb-2">
+        <h1 className="font-display text-2xl text-chalk">Stack</h1>
+        <ComplexityBadge notation="O(1)" />
+      </div>
+      <p className="text-fog text-sm mb-6 font-body">
         Enter a comma-separated operation sequence: a positive number
         pushes that value, <code className="font-mono">-1</code> pops, and{" "}
         <code className="font-mono">0</code> peeks. Bars show the stack
@@ -54,28 +59,36 @@ export default function StackLabPage() {
         <input
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
-          className="flex-1 rounded-md bg-bg-secondary border border-border px-3 py-2 text-text-primary font-mono text-sm focus:outline-none focus:ring-1 focus:ring-accent-primary"
+          className="flex-1 rounded-md bg-paper border border-rule px-3 py-2 text-chalk font-mono text-sm focus:outline-none focus:ring-1 focus:ring-signal"
           placeholder="5, 3, 8, -1, 9, 0, 2"
         />
         <button
           onClick={handleRun}
           disabled={loading}
-          className="rounded-md bg-accent-primary hover:bg-accent-primary-hover disabled:opacity-50 text-white px-5 py-2 text-sm font-body"
+          className="rounded-md bg-signal hover:bg-signal-bright disabled:opacity-50 text-ink font-semibold px-5 py-2 text-sm font-body"
         >
           {loading ? "Running..." : "Run"}
         </button>
       </div>
 
-      {error && <p className="text-error text-sm mb-4 font-body">{error}</p>}
+      {error && <p className="text-brick text-sm mb-4 font-body">{error}</p>}
 
       {data && (
         <>
           <AlgorithmVisualizer trace={data.trace} initialValues={[]} />
-          <p className="text-text-secondary text-xs mt-4 font-mono text-center">
+          <p className="text-fog text-xs mt-4 font-mono text-center">
             {data.trace.length} steps · {data.execution_time_ms}ms execution time
           </p>
+          {data.saved ? (
+            <p className="text-moss text-xs mt-1 font-mono text-center">Saved to history</p>
+          ) : (
+            <p className="text-fog text-xs mt-1 font-mono text-center">
+              <a href="/login" className="text-signal hover:text-signal-bright">Sign in</a> to save this run
+            </p>
+          )}
         </>
       )}
     </main>
+    </>
   );
 }

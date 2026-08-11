@@ -9,12 +9,12 @@ interface GraphVisualizerProps {
   adjacency: Record<string, number[]>;
 }
 
-const COLOR_DEFAULT = "#232936"; // --border
-const COLOR_VISITED = "#22C55E"; // --success
-const COLOR_CURRENT = "#6366F1"; // --accent-primary
-const COLOR_FRONTIER = "#F59E0B"; // --warning
-const EDGE_DEFAULT = "#232936";
-const EDGE_EXPLORED = "#6366F1";
+const COLOR_DEFAULT = "#35322B"; // --border
+const COLOR_VISITED = "#7FA287"; // --moss
+const COLOR_CURRENT = "#E8A33D"; // --signal
+const COLOR_FRONTIER = "#B87F2C"; // --signal-dim
+const EDGE_DEFAULT = "#35322B";
+const EDGE_EXPLORED = "#E8A33D";
 
 export default function GraphVisualizer({
   trace,
@@ -87,7 +87,7 @@ export default function GraphVisualizer({
   }
 
   return (
-    <div className="w-full rounded-lg border border-border bg-bg-primary p-6">
+    <div className="w-full rounded-lg border border-rule bg-ink p-6">
       <svg viewBox="0 0 360 360" className="w-full max-w-md mx-auto">
         {edges.map(([a, b]) => {
           const pa = positions.get(a);
@@ -111,7 +111,7 @@ export default function GraphVisualizer({
               <circle
                 cx={p.x} cy={p.y} r={18}
                 fill={nodeColor(id)}
-                stroke="#0B0E14"
+                stroke="#14130F"
                 strokeWidth={2}
               />
               <text
@@ -119,7 +119,7 @@ export default function GraphVisualizer({
                 textAnchor="middle"
                 fontSize="13"
                 fontFamily="var(--font-inter)"
-                fill="#F5F7FA"
+                fill="#F3EFE6"
               >
                 {id}
               </text>
@@ -128,7 +128,7 @@ export default function GraphVisualizer({
         })}
       </svg>
 
-      <div className="text-center text-text-secondary text-sm font-body my-4 h-5">
+      <div className="text-center text-fog text-sm font-body my-4 h-5">
         {isFinished
           ? `Done — visit order: ${trace.filter((t) => t.action === "visit").map((t) => t.node).join(" → ")}`
           : currentStep
@@ -137,25 +137,25 @@ export default function GraphVisualizer({
       </div>
 
       <div className="flex items-center justify-center gap-3">
-        <button onClick={() => { setStepIndex(0); setIsPlaying(false); }} className="p-2 rounded-md hover:bg-bg-tertiary text-text-secondary" aria-label="Reset">
+        <button onClick={() => { setStepIndex(0); setIsPlaying(false); }} className="p-2 rounded-md hover:bg-paper2 text-fog" aria-label="Reset">
           <RotateCcw size={18} />
         </button>
-        <button onClick={() => setStepIndex((s) => Math.max(0, s - 1))} className="p-2 rounded-md hover:bg-bg-tertiary text-text-secondary" aria-label="Step back">
+        <button onClick={() => setStepIndex((s) => Math.max(0, s - 1))} className="p-2 rounded-md hover:bg-paper2 text-fog" aria-label="Step back">
           <SkipBack size={18} />
         </button>
-        <button onClick={() => setIsPlaying((p) => !p)} className="p-3 rounded-md bg-accent-primary hover:bg-accent-primary-hover text-white" aria-label={isPlaying ? "Pause" : "Play"}>
+        <button onClick={() => setIsPlaying((p) => !p)} className="p-3 rounded-md bg-signal hover:bg-signal-bright text-white" aria-label={isPlaying ? "Pause" : "Play"}>
           {isPlaying ? <Pause size={18} /> : <Play size={18} />}
         </button>
-        <button onClick={() => setStepIndex((s) => Math.min(totalSteps, s + 1))} className="p-2 rounded-md hover:bg-bg-tertiary text-text-secondary" aria-label="Step forward">
+        <button onClick={() => setStepIndex((s) => Math.min(totalSteps, s + 1))} className="p-2 rounded-md hover:bg-paper2 text-fog" aria-label="Step forward">
           <SkipForward size={18} />
         </button>
         <div className="flex items-center gap-2 ml-4">
-          <label className="text-xs text-text-secondary font-body">Speed</label>
+          <label className="text-xs text-fog font-body">Speed</label>
           <input
             type="range" min={200} max={1500} step={100}
             value={1700 - speedMs}
             onChange={(e) => setSpeedMs(1700 - Number(e.target.value))}
-            className="accent-accent-primary"
+            className="accent-signal"
           />
         </div>
       </div>

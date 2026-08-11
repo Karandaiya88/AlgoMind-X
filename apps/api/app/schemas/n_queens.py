@@ -24,3 +24,4 @@ class NQueensExecuteResponse(BaseModel):
     solutions: list[list[int]]
     solution_count: int
     execution_time_ms: float
+    saved: bool = False

@@ -27,3 +27,4 @@ class KnapsackExecuteResponse(BaseModel):
     selected_items: list[int]
     dp_table: list[list[int]]
     execution_time_ms: float
+    saved: bool = False

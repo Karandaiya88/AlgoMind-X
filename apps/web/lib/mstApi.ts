@@ -1,3 +1,5 @@
+import { getStoredToken } from "@/lib/auth-context";
+
 export interface MSTTraceStep {
   step: number;
   action: string;
@@ -13,6 +15,7 @@ export interface MSTExecuteResponse {
   mst_edges: [number, number][];
   total_weight: number;
   execution_time_ms: number;
+  saved?: boolean;
 }
 
 export async function executeMSTAlgorithm(
@@ -20,9 +23,13 @@ export async function executeMSTAlgorithm(
   adjacency: Record<string, [number, number][]>,
   start?: number
 ): Promise<MSTExecuteResponse> {
+  const authHeaders: Record<string, string> = { "Content-Type": "application/json" };
+  const token = getStoredToken();
+  if (token) authHeaders["Authorization"] = `Bearer ${token}`;
+
   const res = await fetch(`/api/backend/mst/${algorithmId}/execute`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: authHeaders,
     body: JSON.stringify({ input: { adjacency, start } }),
   });
 

@@ -1,3 +1,5 @@
+import { getStoredToken } from "@/lib/auth-context";
+
 export interface KnapsackTraceStep {
   step: number;
   action: string;
@@ -14,6 +16,7 @@ export interface KnapsackExecuteResponse {
   selected_items: number[];
   dp_table: number[][];
   execution_time_ms: number;
+  saved?: boolean;
 }
 
 export async function executeKnapsack(
@@ -21,9 +24,13 @@ export async function executeKnapsack(
   values: number[],
   capacity: number
 ): Promise<KnapsackExecuteResponse> {
+  const authHeaders: Record<string, string> = { "Content-Type": "application/json" };
+  const token = getStoredToken();
+  if (token) authHeaders["Authorization"] = `Bearer ${token}`;
+
   const res = await fetch(`/api/backend/knapsack/execute`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: authHeaders,
     body: JSON.stringify({ input: { weights, values, capacity } }),
   });
 

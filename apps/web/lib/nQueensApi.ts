@@ -1,3 +1,5 @@
+import { getStoredToken } from "@/lib/auth-context";
+
 export interface NQueensTraceStep {
   step: number;
   action: string;
@@ -12,15 +14,20 @@ export interface NQueensExecuteResponse {
   solutions: number[][];
   solution_count: number;
   execution_time_ms: number;
+  saved?: boolean;
 }
 
 export async function executeNQueens(
   n: number,
   findAll = false
 ): Promise<NQueensExecuteResponse> {
+  const authHeaders: Record<string, string> = { "Content-Type": "application/json" };
+  const token = getStoredToken();
+  if (token) authHeaders["Authorization"] = `Bearer ${token}`;
+
   const res = await fetch(`/api/backend/n-queens/execute`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: authHeaders,
     body: JSON.stringify({ input: { n, find_all: findAll } }),
   });
 

@@ -10,11 +10,11 @@ interface MSTVisualizerProps {
   totalWeight: number;
 }
 
-const COLOR_NODE = "#6366F1";
-const EDGE_DEFAULT = "#232936";
-const EDGE_MST = "#22C55E"; // --success — accepted into the MST
-const EDGE_CONSIDERING = "#F59E0B"; // --warning — currently being evaluated
-const EDGE_REJECTED = "#EF4444"; // --error — would have formed a cycle
+const COLOR_NODE = "#E8A33D";
+const EDGE_DEFAULT = "#35322B";
+const EDGE_MST = "#7FA287"; // --moss — accepted into the MST
+const EDGE_CONSIDERING = "#B87F2C"; // --signal-dim — currently being evaluated
+const EDGE_REJECTED = "#C1584A"; // --brick — would have formed a cycle
 
 export default function MSTVisualizer({ trace, adjacency, totalWeight }: MSTVisualizerProps) {
   const [stepIndex, setStepIndex] = useState(0);
@@ -84,7 +84,7 @@ export default function MSTVisualizer({ trace, adjacency, totalWeight }: MSTVisu
   }
 
   return (
-    <div className="w-full rounded-lg border border-border bg-bg-primary p-6">
+    <div className="w-full rounded-lg border border-rule bg-ink p-6">
       <svg viewBox="0 0 360 360" className="w-full max-w-md mx-auto">
         {allEdges.map(({ a, b, weight }) => {
           const pa = positions.get(a);
@@ -96,8 +96,8 @@ export default function MSTVisualizer({ trace, adjacency, totalWeight }: MSTVisu
           return (
             <g key={`${a}-${b}`}>
               <line x1={pa.x} y1={pa.y} x2={pb.x} y2={pb.y} stroke={color} strokeWidth={color === EDGE_DEFAULT ? 1.5 : 3} />
-              <rect x={midX - 10} y={midY - 8} width={20} height={16} fill="#0B0E14" rx={3} />
-              <text x={midX} y={midY + 4} textAnchor="middle" fontSize="11" fill="#9AA4B2">{weight}</text>
+              <rect x={midX - 10} y={midY - 8} width={20} height={16} fill="#14130F" rx={3} />
+              <text x={midX} y={midY + 4} textAnchor="middle" fontSize="11" fill="#A39B8B">{weight}</text>
             </g>
           );
         })}
@@ -106,14 +106,14 @@ export default function MSTVisualizer({ trace, adjacency, totalWeight }: MSTVisu
           if (!p) return null;
           return (
             <g key={id}>
-              <circle cx={p.x} cy={p.y} r={18} fill={COLOR_NODE} stroke="#0B0E14" strokeWidth={2} />
-              <text x={p.x} y={p.y + 5} textAnchor="middle" fontSize="13" fill="#F5F7FA">{id}</text>
+              <circle cx={p.x} cy={p.y} r={18} fill={COLOR_NODE} stroke="#14130F" strokeWidth={2} />
+              <text x={p.x} y={p.y + 5} textAnchor="middle" fontSize="13" fill="#F3EFE6">{id}</text>
             </g>
           );
         })}
       </svg>
 
-      <div className="text-center text-text-secondary text-sm font-body my-4 h-5">
+      <div className="text-center text-fog text-sm font-body my-4 h-5">
         {isFinished
           ? `Done — MST total weight: ${totalWeight}`
           : currentStep
@@ -122,25 +122,25 @@ export default function MSTVisualizer({ trace, adjacency, totalWeight }: MSTVisu
       </div>
 
       <div className="flex items-center justify-center gap-3">
-        <button onClick={() => { setStepIndex(0); setIsPlaying(false); }} className="p-2 rounded-md hover:bg-bg-tertiary text-text-secondary" aria-label="Reset">
+        <button onClick={() => { setStepIndex(0); setIsPlaying(false); }} className="p-2 rounded-md hover:bg-paper2 text-fog" aria-label="Reset">
           <RotateCcw size={18} />
         </button>
-        <button onClick={() => setStepIndex((s) => Math.max(0, s - 1))} className="p-2 rounded-md hover:bg-bg-tertiary text-text-secondary" aria-label="Step back">
+        <button onClick={() => setStepIndex((s) => Math.max(0, s - 1))} className="p-2 rounded-md hover:bg-paper2 text-fog" aria-label="Step back">
           <SkipBack size={18} />
         </button>
-        <button onClick={() => setIsPlaying((p) => !p)} className="p-3 rounded-md bg-accent-primary hover:bg-accent-primary-hover text-white" aria-label={isPlaying ? "Pause" : "Play"}>
+        <button onClick={() => setIsPlaying((p) => !p)} className="p-3 rounded-md bg-signal hover:bg-signal-bright text-white" aria-label={isPlaying ? "Pause" : "Play"}>
           {isPlaying ? <Pause size={18} /> : <Play size={18} />}
         </button>
-        <button onClick={() => setStepIndex((s) => Math.min(totalSteps, s + 1))} className="p-2 rounded-md hover:bg-bg-tertiary text-text-secondary" aria-label="Step forward">
+        <button onClick={() => setStepIndex((s) => Math.min(totalSteps, s + 1))} className="p-2 rounded-md hover:bg-paper2 text-fog" aria-label="Step forward">
           <SkipForward size={18} />
         </button>
         <div className="flex items-center gap-2 ml-4">
-          <label className="text-xs text-text-secondary font-body">Speed</label>
+          <label className="text-xs text-fog font-body">Speed</label>
           <input
             type="range" min={200} max={1500} step={100}
             value={1700 - speedMs}
             onChange={(e) => setSpeedMs(1700 - Number(e.target.value))}
-            className="accent-accent-primary"
+            className="accent-signal"
           />
         </div>
       </div>

@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { executeFloydWarshall, type FloydWarshallExecuteResponse } from "@/lib/floydWarshallApi";
 import FloydWarshallVisualizer from "@/components/FloydWarshallVisualizer";
+import TopBar from "@/components/ui/TopBar";
+import ComplexityBadge from "@/components/ui/ComplexityBadge";
 
 // Includes a negative edge weight (1 -> 2) to demonstrate Floyd-Warshall's
 // advantage over Dijkstra here — see docs/Rules.md Section 8.
@@ -34,11 +36,14 @@ export default function FloydWarshallLabPage() {
   const nodeIds = Object.keys(EXAMPLE_GRAPH).map(Number).sort((a, b) => a - b);
 
   return (
-    <main className="min-h-screen px-6 py-12 max-w-3xl mx-auto">
-      <h1 className="font-heading text-2xl font-bold text-text-primary mb-2">
-        Floyd-Warshall — Algorithm Lab
-      </h1>
-      <p className="text-text-secondary text-sm mb-6 font-body">
+    <>
+      <TopBar />
+      <main className="min-h-screen px-6 py-12 max-w-3xl mx-auto">
+      <div className="flex items-center gap-3 mb-2">
+        <h1 className="font-display text-2xl text-chalk">Floyd-Warshall</h1>
+        <ComplexityBadge notation="O(V³)" />
+      </div>
+      <p className="text-fog text-sm mb-6 font-body">
         Watch every pair of nodes get its shortest distance refined as each
         intermediate node <code className="font-mono">k</code> is
         considered. This example graph includes a negative edge weight —
@@ -48,12 +53,12 @@ export default function FloydWarshallLabPage() {
       <button
         onClick={handleRun}
         disabled={loading}
-        className="rounded-md bg-accent-primary hover:bg-accent-primary-hover disabled:opacity-50 text-white px-5 py-2 text-sm font-body mb-6"
+        className="rounded-md bg-signal hover:bg-signal-bright disabled:opacity-50 text-ink font-semibold px-5 py-2 text-sm font-body mb-6"
       >
         {loading ? "Running..." : "Run"}
       </button>
 
-      {error && <p className="text-error text-sm mb-4 font-body">{error}</p>}
+      {error && <p className="text-brick text-sm mb-4 font-body">{error}</p>}
 
       {data && (
         <>
@@ -62,11 +67,19 @@ export default function FloydWarshallLabPage() {
             nodeIds={nodeIds}
             hasNegativeCycle={data.has_negative_cycle}
           />
-          <p className="text-text-secondary text-xs mt-4 font-mono text-center">
+          <p className="text-fog text-xs mt-4 font-mono text-center">
             {data.trace.length} steps · {data.execution_time_ms}ms execution time
           </p>
+          {data.saved ? (
+            <p className="text-moss text-xs mt-1 font-mono text-center">Saved to history</p>
+          ) : (
+            <p className="text-fog text-xs mt-1 font-mono text-center">
+              <a href="/login" className="text-signal hover:text-signal-bright">Sign in</a> to save this run
+            </p>
+          )}
         </>
       )}
     </main>
+    </>
   );
 }

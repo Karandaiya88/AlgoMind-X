@@ -4,6 +4,7 @@ import { useState } from "react";
 import { runBenchmark, type BenchmarkRunResponse } from "@/lib/benchmarkApi";
 import { downloadBenchmarkReport } from "@/lib/reportApi";
 import BenchmarkChart from "@/components/BenchmarkChart";
+import TopBar from "@/components/ui/TopBar";
 
 const ALGORITHM_OPTIONS = [
   { id: "quick-sort", label: "Quick Sort" },
@@ -71,11 +72,13 @@ export default function BenchmarkLabPage() {
   }
 
   return (
-    <main className="min-h-screen px-6 py-12 max-w-4xl mx-auto">
-      <h1 className="font-heading text-2xl font-bold text-text-primary mb-2">
+    <>
+      <TopBar />
+      <main className="min-h-screen px-6 py-12 max-w-4xl mx-auto">
+      <h1 className="font-display text-2xl text-chalk mb-2">
         Benchmark Engine
       </h1>
-      <p className="text-text-secondary text-sm mb-6 font-body">
+      <p className="text-fog text-sm mb-6 font-body">
         The PRD&apos;s canonical scenario: sort a generated dataset with
         multiple algorithms and compare real execution time, peak memory,
         and comparison count. Try a &quot;sorted&quot; distribution to see
@@ -84,7 +87,7 @@ export default function BenchmarkLabPage() {
 
       <div className="flex flex-wrap gap-4 mb-6 items-end">
         <div>
-          <label className="text-xs text-text-secondary block mb-1">Algorithms</label>
+          <label className="text-xs text-fog block mb-1">Algorithms</label>
           <div className="flex gap-2">
             {ALGORITHM_OPTIONS.map((opt) => (
               <button
@@ -92,8 +95,8 @@ export default function BenchmarkLabPage() {
                 onClick={() => toggleAlgorithm(opt.id)}
                 className={`px-3 py-2 rounded-md text-sm border ${
                   selected.includes(opt.id)
-                    ? "bg-accent-primary border-accent-primary text-white"
-                    : "bg-bg-secondary border-border text-text-secondary"
+                    ? "bg-signal border-signal text-ink font-semibold"
+                    : "bg-paper border-rule text-fog"
                 }`}
               >
                 {opt.label}
@@ -103,11 +106,11 @@ export default function BenchmarkLabPage() {
         </div>
 
         <div>
-          <label className="text-xs text-text-secondary block mb-1">Input size</label>
+          <label className="text-xs text-fog block mb-1">Input size</label>
           <select
             value={size}
             onChange={(e) => setSize(Number(e.target.value))}
-            className="rounded-md bg-bg-secondary border border-border px-3 py-2 text-text-primary text-sm"
+            className="rounded-md bg-paper border border-rule px-3 py-2 text-chalk text-sm"
           >
             <option value={100}>100</option>
             <option value={1000}>1,000</option>
@@ -117,11 +120,11 @@ export default function BenchmarkLabPage() {
         </div>
 
         <div>
-          <label className="text-xs text-text-secondary block mb-1">Distribution</label>
+          <label className="text-xs text-fog block mb-1">Distribution</label>
           <select
             value={distribution}
             onChange={(e) => setDistribution(e.target.value as "random" | "sorted" | "reverse")}
-            className="rounded-md bg-bg-secondary border border-border px-3 py-2 text-text-primary text-sm"
+            className="rounded-md bg-paper border border-rule px-3 py-2 text-chalk text-sm"
           >
             <option value="random">Random</option>
             <option value="sorted">Already sorted (worst case for Quick Sort)</option>
@@ -132,25 +135,37 @@ export default function BenchmarkLabPage() {
         <button
           onClick={handleRun}
           disabled={loading}
-          className="rounded-md bg-accent-primary hover:bg-accent-primary-hover disabled:opacity-50 text-white px-5 py-2 text-sm font-body"
+          className="rounded-md bg-signal hover:bg-signal-bright disabled:opacity-50 text-ink font-semibold px-5 py-2 text-sm font-body"
         >
           {loading ? "Running..." : "Run Benchmark"}
         </button>
       </div>
 
-      {error && <p className="text-error text-sm mb-4 font-body">{error}</p>}
+      {error && <p className="text-brick text-sm mb-4 font-body">{error}</p>}
 
       {data && (
         <>
           <BenchmarkChart results={data.results} />
           <div className="flex items-center justify-between mt-4">
-            <p className="text-text-secondary text-xs font-mono">
+            <p className="text-fog text-xs font-mono">
               Input size: {data.input_size} · Status: {data.status}
+              {data.saved ? (
+                <span className="text-moss"> · Saved to history</span>
+              ) : (
+                <span>
+                  {" "}
+                  ·{" "}
+                  <a href="/login" className="text-signal hover:text-signal-bright">
+                    Sign in
+                  </a>{" "}
+                  to save this run
+                </span>
+              )}
             </p>
             <button
               onClick={handleDownloadReport}
               disabled={downloadingReport}
-              className="rounded-md border border-border hover:bg-bg-tertiary disabled:opacity-50 text-text-primary px-4 py-1.5 text-xs font-body"
+              className="rounded-md border border-rule hover:bg-paper2 disabled:opacity-50 text-chalk px-4 py-1.5 text-xs font-body"
             >
               {downloadingReport ? "Generating..." : "Download Report (PDF)"}
             </button>
@@ -158,5 +173,6 @@ export default function BenchmarkLabPage() {
         </>
       )}
     </main>
+    </>
   );
 }

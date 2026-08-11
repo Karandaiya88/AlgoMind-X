@@ -24,3 +24,4 @@ class FloydWarshallExecuteResponse(BaseModel):
     distance_matrix: list[list[float | None]]
     has_negative_cycle: bool
     execution_time_ms: float
+    saved: bool = False

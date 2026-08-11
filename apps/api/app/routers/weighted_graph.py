@@ -4,11 +4,17 @@ follow, same weighted-adjacency input shape). Separate from
 app/routers/graph.py because BFS/DFS trace unweighted frontiers while
 these algorithms trace running distances — different visualization needs.
 
-Security note (docs/Security.md Section 5): same fixed-registry principle.
+Persistence (Phase 10): saves a lightweight run-history record when the
+caller is logged in — see app/core/run_history.py.
 """
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
 
+from app.core.database import get_db
+from app.core.deps import get_current_user_optional
+from app.core.run_history import save_algorithm_run
+from app.models.user import User
 from app.schemas.weighted_graph import WeightedGraphExecuteRequest, WeightedGraphExecuteResponse
 from services.algorithm.graph import dijkstra
 
@@ -32,7 +38,12 @@ def list_weighted_graph_algorithms():
 
 
 @router.post("/{algorithm_id}/execute", response_model=WeightedGraphExecuteResponse)
-def execute_weighted_graph_algorithm(algorithm_id: str, request: WeightedGraphExecuteRequest):
+def execute_weighted_graph_algorithm(
+    algorithm_id: str,
+    request: WeightedGraphExecuteRequest,
+    db: Session = Depends(get_db),
+    current_user: User | None = Depends(get_current_user_optional),
+):
     algorithm_fn = WEIGHTED_GRAPH_ALGORITHM_REGISTRY.get(algorithm_id)
     if algorithm_fn is None:
         raise HTTPException(
@@ -72,4 +83,14 @@ def execute_weighted_graph_algorithm(algorithm_id: str, request: WeightedGraphEx
                 )
 
     result = algorithm_fn(adjacency, request.input.start)
-    return result.to_dict()
+    result_dict = result.to_dict()
+
+    result_dict["saved"] = save_algorithm_run(
+        db, current_user,
+        algorithm_id=algorithm_id,
+        category="graph-shortest-path",
+        input_size=len(adjacency),
+        step_count=len(result_dict["trace"]),
+        execution_time_ms=result_dict["execution_time_ms"],
+    )
+    return result_dict
