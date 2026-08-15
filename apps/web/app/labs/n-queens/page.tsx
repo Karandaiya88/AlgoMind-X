@@ -39,7 +39,7 @@ export default function NQueensLabPage() {
         N=3 to see a case with no valid solution.
       </p>
 
-      <div className="flex gap-3 mb-6 items-center">
+      <div className="flex flex-wrap gap-3 mb-6 items-center">
         <label className="text-sm text-fog">N:</label>
         <input
           type="number"

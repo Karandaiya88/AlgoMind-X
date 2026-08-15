@@ -56,7 +56,7 @@ export default function QuickSortLabPage() {
           show up in the trace.
         </p>
 
-        <div className="flex gap-3 mb-6">
+        <div className="flex flex-wrap gap-3 mb-6">
           <input
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}

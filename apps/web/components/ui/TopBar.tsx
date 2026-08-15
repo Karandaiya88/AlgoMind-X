@@ -33,6 +33,12 @@ export default function TopBar() {
             user ? (
               <div className="flex items-center gap-4">
                 <a
+                  href="/dashboard"
+                  className="font-mono text-xs text-fog hover:text-chalk transition-colors uppercase tracking-wide"
+                >
+                  Dashboard
+                </a>
+                <a
                   href="/history"
                   className="font-mono text-xs text-fog hover:text-chalk transition-colors uppercase tracking-wide"
                 >

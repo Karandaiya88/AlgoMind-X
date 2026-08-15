@@ -51,7 +51,7 @@ export default function GraphTraversalLabPage() {
         first.
       </p>
 
-      <div className="flex gap-3 mb-6 items-center">
+      <div className="flex flex-wrap gap-3 mb-6 items-center">
         <select
           value={algorithm}
           onChange={(e) => setAlgorithm(e.target.value as "bfs" | "dfs")}

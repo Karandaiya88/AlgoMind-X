@@ -55,7 +55,7 @@ export default function StackLabPage() {
         growing and shrinking as operations run.
       </p>
 
-      <div className="flex gap-3 mb-6">
+      <div className="flex flex-wrap gap-3 mb-6">
         <input
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
